@@ -397,6 +397,18 @@ for (const engine of [manifest.devDependencies.oxlint, "1.78.0"]) {
     );
     put(
       consumer,
+      "src/params.ts",
+      "export const five = (a: number, b: number, c: number, d: number, e: number) => a + b + c + d + e;\nexport const six = (a: number, b: number, c: number, d: number, e: number, f: number) => a + b + c + d + e + f;\n"
+    );
+    run(
+      consumer,
+      "pnpm",
+      ["exec", "oxlint", "src/params.ts"],
+      1,
+      "has too many parameters (6). Maximum allowed is 5"
+    );
+    put(
+      consumer,
       "src/typed.ts",
       'export const parsed: string = JSON.parse("42");\n'
     );

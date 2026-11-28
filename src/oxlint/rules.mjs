@@ -2,7 +2,7 @@ const modifiedComplexityOptions = Object.freeze({
   max: 25,
   variant: "modified",
 });
-const maxParametersOptions = Object.freeze({ max: 7 });
+const maxParametersOptions = Object.freeze({ max: 5 });
 
 export const complexityRules = Object.freeze({
   complexity: ["error", modifiedComplexityOptions],
