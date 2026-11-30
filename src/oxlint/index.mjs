@@ -86,29 +86,6 @@ const baselineIgnorePatterns = [
   "**/*.tsbuildinfo",
 ];
 
-function propertyDefaultOverride(file) {
-  if (typeof file !== "string" || file.length === 0) {
-    throw new TypeError(
-      "propertyDefaultAllowedFiles entries must be non-empty repository-relative file patterns."
-    );
-  }
-  const pattern = file.replaceAll("\\", "/").replace(/^\.\//u, "");
-  const invalid = [
-    pattern.startsWith("/"),
-    /^[A-Za-z]:\//u.test(pattern),
-    pattern.split("/").includes(".."),
-  ].some(Boolean);
-  if (invalid) {
-    throw new TypeError(
-      `propertyDefaultAllowedFiles entries must stay relative to the repository; received ${file}.`
-    );
-  }
-  return {
-    files: [pattern.startsWith("**/") ? pattern : `**/${pattern}`],
-    rules: { "@rikalabs/no-property-default-fallbacks": "off" },
-  };
-}
-
 const eslintCommentRules = {
   "eslint-comments/require-description": "error",
   "eslint-comments/disable-enable-pair": "error",
@@ -119,14 +96,6 @@ const eslintCommentRules = {
 };
 
 const optionalEcosystemCatalog = [
-  {
-    key: "enforceNoPropertyDefaultFallbacks",
-    plugin: {
-      name: "@rikalabs",
-      specifier: packageRequire.resolve("@rikalabs/oxlint-standards/plugin"),
-    },
-    rules: { "@rikalabs/no-property-default-fallbacks": "error" },
-  },
   {
     key: "enforceNoDerivedStateEffects",
     plugin: {
@@ -142,7 +111,6 @@ export function createConfig(options = {}) {
     repoRoot = process.cwd(),
     maxLines = 1500,
     typeAware = typescriptBaselineTier(repoRoot) === "full",
-    propertyDefaultAllowedFiles = [],
   } = options;
   if (typeAware && typescriptBaselineTier(repoRoot) !== "full") {
     throw new Error(
@@ -178,7 +146,6 @@ export function createConfig(options = {}) {
         { max: maxLines, skipBlankLines: false, skipComments: false },
       ],
     },
-    overrides: propertyDefaultAllowedFiles.map(propertyDefaultOverride),
   });
 }
 

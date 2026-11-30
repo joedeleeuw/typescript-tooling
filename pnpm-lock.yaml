@@ -10,9 +10,6 @@ importers:
       "@eslint-community/eslint-plugin-eslint-comments":
         specifier: ^4.7.2
         version: 4.8.1(eslint@10.14.0)
-      "@rikalabs/oxlint-standards":
-        specifier: ^0.8.1
-        version: 0.8.1
       "@typescript-eslint/parser":
         specifier: ^8.74.0
         version: 8.74.0(eslint@10.14.0)(typescript@6.0.3)(typescript@7.1.0-beta)
@@ -565,12 +562,6 @@ packages:
     engines: { node: ^20.19.0 || >=22.12.0 }
     cpu: [x64]
     os: [win32]
-
-  "@rikalabs/oxlint-standards@0.8.1":
-    resolution:
-      {
-        integrity: sha512-0HvlgCldpOV7Dab4XztcpjBFz5rYGf+Iz9fTAJMKV1Kk5GBIjhk/bjLv7BLasILGOZ9JBRXhuoT1S9reO6VlMw==,
-      }
 
   "@types/debug@4.1.13":
     resolution:
@@ -2421,8 +2412,6 @@ snapshots:
 
   "@oxlint/binding-win32-x64-msvc@1.95.0":
     optional: true
-
-  "@rikalabs/oxlint-standards@0.8.1": {}
 
   "@types/debug@4.1.13":
     dependencies:

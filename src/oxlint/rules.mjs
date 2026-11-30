@@ -66,4 +66,5 @@ export const typescriptTypeAwareRules = Object.freeze({
     "error",
     { allowConstantLoopConditions: true },
   ],
+  "typescript/no-useless-default-assignment": "error",
 });

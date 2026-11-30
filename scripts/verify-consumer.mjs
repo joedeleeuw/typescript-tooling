@@ -243,7 +243,7 @@ for (const engine of [manifest.devDependencies.oxlint, "1.78.0"]) {
     put(
       consumer,
       "native.mts",
-      'import {createConfig as graph} from "@joedeleeuw/typescript-tooling/dependency-cruiser";\nimport {complexityRules,typescriptSyntaxRules,createConfig as oxlint} from "@joedeleeuw/typescript-tooling/oxlint";\nimport {createConfig as eslint} from "@joedeleeuw/typescript-tooling/eslint";\nimport prettier from "@joedeleeuw/typescript-tooling/prettier";\nimport {defineConfig} from "oxlint";\ndefineConfig({rules:{...complexityRules,...typescriptSyntaxRules}});\nconst cap:25=complexityRules.complexity[1].max;\ngraph({cycleSeverity:"warn"});oxlint({enforceNoDerivedStateEffects:true,enforceNoPropertyDefaultFallbacks:true,propertyDefaultAllowedFiles:["src/allowed-fallback.ts"]});eslint();console.log(cap,prettier);\n'
+      'import {createConfig as graph} from "@joedeleeuw/typescript-tooling/dependency-cruiser";\nimport {complexityRules,typescriptSyntaxRules,createConfig as oxlint} from "@joedeleeuw/typescript-tooling/oxlint";\nimport {createConfig as eslint} from "@joedeleeuw/typescript-tooling/eslint";\nimport prettier from "@joedeleeuw/typescript-tooling/prettier";\nimport {defineConfig} from "oxlint";\ndefineConfig({rules:{...complexityRules,...typescriptSyntaxRules}});\nconst cap:25=complexityRules.complexity[1].max;\ngraph({cycleSeverity:"warn"});oxlint({enforceNoDerivedStateEffects:true});eslint();console.log(cap,prettier);\n'
     );
     put(
       consumer,
@@ -284,40 +284,22 @@ for (const engine of [manifest.devDependencies.oxlint, "1.78.0"]) {
     run(consumer, "pnpm", ["exec", "prettier", "--check", "src/valid.ts"]);
     put(
       consumer,
-      "src/fallback.ts",
+      "src/optional-fallback.ts",
       'export function state(record: { state?: string }) { return record.state ?? "unknown"; }\n'
     );
-    run(consumer, "pnpm", ["exec", "oxlint", "src/fallback.ts"]);
+    run(consumer, "pnpm", ["exec", "oxlint", "src/optional-fallback.ts"]);
     put(
       consumer,
-      "oxlint.config.ts",
-      'import { createConfig } from "@joedeleeuw/typescript-tooling/oxlint";\nexport default createConfig({repoRoot: import.meta.dirname, enforceNoPropertyDefaultFallbacks: true, propertyDefaultAllowedFiles: ["src/allowed-fallback.ts"]});\n'
+      "src/useless-default.ts",
+      'export function state({ state = "unknown" }: { state: string }) { return state; }\n'
     );
     run(
       consumer,
       "pnpm",
-      ["exec", "oxlint", "src/fallback.ts"],
-      1,
-      "no-property-default-fallbacks"
+      ["exec", "oxlint", "src/useless-default.ts"],
+      tier === "full" ? 1 : 0,
+      tier === "full" ? "no-useless-default-assignment" : undefined
     );
-    put(
-      consumer,
-      "src/allowed-fallback.ts",
-      "export function count(record: { count?: number }) { return record.count ?? 0; }\n"
-    );
-    run(consumer, "pnpm", ["exec", "oxlint", "src/allowed-fallback.ts"]);
-    put(
-      consumer,
-      "nested/oxlint.config.ts",
-      'import { resolve } from "node:path";\nimport { createConfig } from "@joedeleeuw/typescript-tooling/oxlint";\nexport default createConfig({repoRoot: resolve(import.meta.dirname, ".."), enforceNoPropertyDefaultFallbacks: true, propertyDefaultAllowedFiles: ["src/allowed-fallback.ts"]});\n'
-    );
-    run(consumer, "pnpm", [
-      "exec",
-      "oxlint",
-      "src/allowed-fallback.ts",
-      "--config",
-      "nested/oxlint.config.ts",
-    ]);
     put(
       consumer,
       "src/switch.ts",

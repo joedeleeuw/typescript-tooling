@@ -2,7 +2,6 @@
   "$schema": "https://unpkg.com/fallow@latest/schema.json",
   "ignoreDependencies": [
     "@eslint-community/eslint-plugin-eslint-comments",
-    "@rikalabs/oxlint-standards",
     "eslint-plugin-react-hooks",
     "eslint-plugin-unicorn"
   ],
