@@ -161,7 +161,7 @@ function playwrightConfigs(files) {
 
 export function createConfig({
   tsconfigRootDir = process.cwd(),
-  projectService = true,
+  projectService = { EXPERIMENTAL_backend: "tsgo" },
   playwrightFiles = [],
 } = {}) {
   return defineConfig(

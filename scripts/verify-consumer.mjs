@@ -72,6 +72,7 @@ for (const engine of [manifest.devDependencies.oxlint, "1.78.0"]) {
     mkdirSync(consumer);
     const dependencies = {
       "@joedeleeuw/typescript-tooling": `file:${tarball}`,
+      "@typescript/native": manifest.devDependencies["@typescript/native"],
       eslint: manifest.devDependencies.eslint,
       oxlint: engine,
       typescript: manifest.devDependencies.typescript,
